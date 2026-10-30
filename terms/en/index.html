@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F7F1E6">
+<meta name="robots" content="index, follow">
+<title>Terms of Service | Spot It Biyori</title>
+<style>
+:root {
+  --paper: #F7F1E6;      /* 和紙 바탕 */
+  --chalk: #FFFBF3;      /* surface — 표와 카드 바탕 */
+  --shade: #EFE6D4;      /* 종이 그늘 */
+  --line: #D9CDB1;       /* 구분선 */
+  --ink: #1B130A;        /* 먹 — 본문 */
+  --ink-soft: #6B5D47;   /* 보조 글자 */
+  --mustard: #B8893D;    /* 金 — 제목 밑줄·강조 띠 */
+  --mustard-wash: #F1E7CF; /* 金을 종이에 옅게 섞은 색 — 표 머리 */
+  --teal: #7FA25B;       /* 抹茶 — 장식 */
+  --teal-ink: #2B4C7E;   /* 藍 — 링크 글자 */
+  --brick-ink: #D9452B;  /* 朱 — 소제목 */
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic",
+    "Noto Sans JP", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+  padding: 0 18px 64px;
+  border-top: 8px solid var(--teal-ink);
+  overflow-wrap: anywhere;
+}
+/* 한국어만 낱말 단위로 줄을 바꾼다. 일본어에 걸면 문장 부호에서만 끊겨 줄이 들쭉날쭉해진다. */
+html:lang(ko) body { word-break: keep-all; }
+main { max-width: 760px; margin: 0 auto; padding-top: 28px; }
+h1 {
+  display: inline-block;
+  font-size: 1.6rem; line-height: 1.35; letter-spacing: -0.01em;
+  margin: 4px 0 18px; padding-bottom: 4px;
+  border-bottom: 3px solid var(--mustard);
+}
+h2 { font-size: 1.12rem; line-height: 1.5; margin: 44px 0 12px; }
+h2::before {
+  content: ""; display: inline-block;
+  width: 0.55em; height: 0.55em; margin-right: 0.5em;
+  border-radius: 50%;
+  background: var(--brick-ink);
+}
+h3 { font-size: 1rem; margin: 26px 0 8px; color: var(--brick-ink); }
+p { margin: 0 0 14px; }
+strong { font-weight: 700; }
+a { color: var(--teal-ink); text-decoration: underline; text-underline-offset: 3px; }
+ul, ol { margin: 0 0 16px; padding-left: 22px; }
+li { margin-bottom: 8px; }
+li > ul, li > ol { margin: 8px 0 0; }
+hr { border: none; border-top: 1px solid var(--line); margin: 32px 0; }
+code {
+  background: var(--shade); color: var(--brick-ink);
+  padding: 1px 6px; border-radius: 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+}
+.tw {
+  overflow-x: auto; margin: 0 0 22px;
+  border: 0.6px solid var(--line); border-radius: 16px;
+  background: var(--chalk); box-shadow: 0 1px 2px rgba(27, 19, 10, 0.06);
+  -webkit-overflow-scrolling: touch;
+}
+table { border-collapse: collapse; width: 100%; min-width: 460px; font-size: 0.9rem; }
+th, td {
+  padding: 9px 12px; text-align: left; vertical-align: top;
+  border-bottom: 1px solid var(--line); border-right: 1px solid var(--line);
+}
+th:last-child, td:last-child { border-right: none; }
+tbody tr:last-child td { border-bottom: none; }
+th { background: var(--mustard-wash); font-weight: 700; white-space: nowrap; }
+.meta { color: var(--ink-soft); font-size: 0.9rem; margin: 0 0 4px; }
+.langbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 30px; }
+.langbar a, .langbar span {
+  font-size: 0.85rem; line-height: 1.4; padding: 5px 12px;
+  border: 0.6px solid var(--line); border-radius: 8px;
+  background: var(--chalk); color: var(--ink); text-decoration: none;
+}
+.langbar .on { background: var(--teal-ink); color: #FFFBF3; border-color: var(--teal-ink); font-weight: 700; }
+.langbar .hop { margin-left: auto; border-style: dashed; }
+.langbar a:hover, .langbar a:focus { background: var(--shade); }
+.cards { list-style: none; padding: 0; margin: 8px 0 0; }
+.cards li { margin: 0 0 14px; }
+.cards a {
+  display: block; padding: 14px 18px;
+  border: 0.6px solid var(--line); border-radius: 16px;
+  background: var(--chalk); box-shadow: 0 1px 2px rgba(27, 19, 10, 0.06);
+  color: var(--ink); text-decoration: none;
+}
+.cards a:hover, .cards a:focus { background: var(--mustard-wash); }
+.cards .t { font-weight: 700; }
+.cards .d { color: var(--ink-soft); font-size: 0.85rem; }
+footer {
+  margin-top: 56px; padding-top: 18px; border-top: 2px dashed var(--line);
+  text-align: center; color: var(--ink-soft); font-size: 0.8rem; line-height: 2;
+}
+@media (max-width: 480px) {
+  body { font-size: 15px; padding: 0 14px 56px; }
+  h1 { font-size: 1.38rem; }
+  .langbar .hop { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+<main>
+<nav class="langbar"><a href="../" lang="ja">日本語</a><span class="on">English</span><a href="../ko/" lang="ko">한국어</a><a class="hop" href="../../privacy/en/">Privacy Policy &rarr;</a></nav>
+<h1>Terms of Service</h1>
+<p><strong>Spot It Biyori</strong> (<code>com.hasegi.machigaibiyori</code>)</p>
+<ul>
+<li>Effective date: October 31, 2026</li>
+<li>Last updated: October 31, 2026</li>
+</ul>
+<hr>
+<h2>Article 1 (Purpose)</h2>
+<p>These Terms govern the rights, obligations, and responsibilities between Hasegi Inc. ("the Company") and users in connection with the mobile application "Spot It Biyori" ("the App") provided by the Company.</p>
+<h2>Article 2 (Definitions)</h2>
+<ol>
+<li><strong>App</strong> — the mobile application "Spot It Biyori" distributed by the Company through Google Play and the Apple App Store.</li>
+<li><strong>User</strong> — anyone who installs and uses the App. The App requires no sign-up and creates no account.</li>
+<li><strong>App data</strong> — stars per scene, found differences, the stamp book, Today's Puzzle records, remaining hints, settings, and similar information generated by your play and <strong>stored only inside your device</strong>.</li>
+<li><strong>Hint</strong> — a feature that gently highlights the location of one difference for a few seconds. Three hints per day are free and reset at midnight (device time).</li>
+<li><strong>In-app product</strong> — a paid product purchasable inside the App through each store's billing system.</li>
+<li><strong>Reward ad</strong> — an ad you choose to watch to the end in exchange for one hint.</li>
+</ol>
+<h2>Article 3 (Effect and Amendment of These Terms)</h2>
+<ol>
+<li>These Terms apply to everyone who installs and uses the App.</li>
+<li>The Company may amend these Terms to the extent permitted by applicable law.</li>
+<li>Amendments and their effective date will be posted on this page. Material changes unfavorable to users will be announced at least 7 days in advance.</li>
+<li>Continuing to use the App after the effective date constitutes acceptance of the amended Terms. If you do not accept them, you may stop using the App and uninstall it.</li>
+</ol>
+<h2>Article 4 (Provision of the Service)</h2>
+<ol>
+<li>The Company provides the following content through the App:
+<ul>
+<li>Spot the difference: two pictures, one above the other; tap the places where they differ. Sixty original Japanese-style scenes, each playable at Easy (5 differences) and Normal (7); 53 of them can also be played at Hard (10). There is no timer and no lives (hearts).</li>
+<li>Today's Puzzle: one puzzle chosen by the date. Solving it adds to your total. Missing a day carries no penalty, and the past 7 days can be solved later.</li>
+<li>Stamp book: completed scenes collect on seasonal pages (spring, summer, autumn, winter, everyday life). Completing a page unlocks that season's picture postcard.</li>
+<li>Readability settings: larger text, larger differences (uses the Easy difficulty), and one picture at a time (one picture fills the screen and you switch between A and B).</li>
+</ul>
+</li>
+<li>The App is free to download, and there is no limit on how many puzzles you can play in a day. Three hints per day are free; when none are left, you can watch a reward ad to the end to receive one more (once per puzzle). The number and conditions of hints and the ad conditions in Article 7 may change under Article 5.</li>
+<li>The App <strong>can be played offline without a network connection.</strong> All pictures are bundled with the App. An internet connection is required only for displaying ads; without one, you cannot receive an extra hint by watching a reward ad.</li>
+<li>The App provides no user accounts, rankings, cloud saves, chat, or player-versus-player features.</li>
+</ol>
+<h2>Article 5 (Modification and Suspension of the Service)</h2>
+<ol>
+<li>The Company may change the set of scenes, the number of differences per difficulty, the number and conditions of hints, and where, how often, and how many times ads are shown, as required by design and operational needs.</li>
+<li>The Company may suspend the App in whole or in part in the following cases:
+<ul>
+<li>Where there are substantial operational reasons</li>
+<li>Where applicable law or store policy changes</li>
+<li>Force majeure, including outages at the store or advertising providers</li>
+</ul>
+</li>
+<li>If the service is permanently discontinued, the Company will announce the planned end date in advance through the store listing or this page.</li>
+</ol>
+<h2>Article 6 (Disclaimer Regarding App Data)</h2>
+<ol>
+<li>App data is <strong>stored only inside your device</strong> and is not backed up to any server of the Company.</li>
+<li>The Company bears no obligation to restore app data lost through:
+<ul>
+<li>Uninstalling the App, or clearing app data or cache in system settings</li>
+<li>Loss, failure, factory reset, or replacement of the device</li>
+<li>OS reinstallation, insufficient storage, or unsupported device-transfer tools</li>
+</ul>
+</li>
+<li>Users use the App with the understanding that app data is device-bound.</li>
+<li>In-app stars and stamps exist for enjoyment of play; the Company does not warrant their numerical accuracy or any particular outcome.</li>
+</ol>
+<h2>Article 7 (Advertising)</h2>
+<ol>
+<li>The App is provided free of charge and is funded by advertising revenue.</li>
+<li>Five kinds of ads appear in the App. The intervals and counts below are as of the effective date and may change under Article 5.
+<ul>
+<li><strong>Interstitial ads</strong> — shown only when you close the result screen after completing a puzzle and move on to the next one (between puzzles). They are never shown in the middle of a puzzle. They are not shown while you have completed 3 puzzles or fewer in total, and they appear at most once every 3 puzzles, at most once every 5 minutes, and up to 3 times per session of continuous use.</li>
+<li><strong>App open ads</strong> — shown only when you launch the App and when you return after being away for more than 2 hours. They appear at most once every 2 hours, and are not shown while you have completed 3 puzzles or fewer in total.</li>
+<li><strong>Reward ads</strong> — shown only when you have no hints left and you actively choose "Watch an ad for 1 hint". Watching one to the end gives you one hint (once per puzzle).</li>
+<li><strong>Banner ads</strong> — shown only at the bottom of the stage list screen. They are never shown on the puzzle screen.</li>
+<li><strong>Native ads</strong> — shown only inside the exit confirmation dialog that appears when you are about to close the App (the Back button on Android).</li>
+</ul>
+</li>
+<li>Ad content is supplied by the advertising provider, and any transaction concerning goods or services in an ad is between you and the advertiser. The Company is not responsible for the content of ads, but does configure ad content to be restricted to the "G" (General audiences) rating.</li>
+</ol>
+<h2>Article 8 (In-App Products and Refunds)</h2>
+<ol>
+<li>The App currently sells no paid in-app products, and no payment takes place inside the App.</li>
+<li>If in-app products are added in the future, the Company will amend these Terms under Article 3 to describe the products and their conditions.</li>
+<li>In that case, payment will be processed through Google Play Billing or the Apple App Store, and <strong>refunds will follow each store's refund policy and procedure.</strong> The Company has no authority to cancel or refund a payment on the store's behalf.</li>
+</ol>
+<h2>Article 9 (User Obligations)</h2>
+<p>Users must not:</p>
+<ol>
+<li>Reverse-engineer, decompile, or modify the App, or manipulate app data, ad display conditions, or hints through memory editing, automation tools, or other abnormal means;</li>
+<li>Interfere with the normal operation of the App or of the advertising system, or obtain an unfair benefit;</li>
+<li>Infringe the intellectual property rights of the Company or the rights of third parties;</li>
+<li>Violate applicable law.</li>
+</ol>
+<p>The Company is not responsible for app data that is corrupted or fails to operate as a result of such acts, and may take action as permitted by law.</p>
+<h2>Article 10 (Intellectual Property)</h2>
+<ol>
+<li>Copyright and all other intellectual property rights in the pictures, graphics, sound effects, text, and code contained in the App belong to the Company or its licensors.</li>
+<li>Users are granted only the right to use the App for personal, non-commercial purposes, and may not reproduce, distribute, transmit, adapt, or sell its content without the Company's prior written consent.</li>
+<li>Personal recording, streaming, and uploading of play footage is permitted for non-commercial purposes.</li>
+<li>Full license texts for the open-source software and font (M PLUS Rounded 1c — SIL Open Font License 1.1) used in the App are available at [Settings] → [Licenses].</li>
+</ol>
+<h2>Article 11 (Governing Law and Disputes)</h2>
+<ol>
+<li>These Terms are governed by and construed in accordance with the laws of the Republic of Korea.</li>
+<li>In the event of a dispute, both parties shall endeavor in good faith to reach an amicable resolution.</li>
+<li>Any dispute not resolved by agreement shall be submitted to the court having jurisdiction under the Civil Procedure Act of the Republic of Korea.</li>
+</ol>
+<h2>Article 12 (Contact)</h2>
+<p>For questions about the App, please use [Settings] → [Contact us] in the app, or the email address below.</p>
+<ul>
+<li>Email — hasegi.cs@gmail.com</li>
+<li>Operator — Hasegi Inc. · Development</li>
+</ul>
+<footer>
+&copy; 2026 Hasegi Inc.<br>
+Development &middot; Contact <a href="mailto:hasegi.cs@gmail.com">hasegi.cs@gmail.com</a>
+</footer>
+</main>
+</body>
+</html>

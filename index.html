@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F7F1E6">
+<meta name="robots" content="index, follow">
+<title>間違い探し日和 ポリシー | Hasegi Inc.</title>
+<style>
+:root {
+  --paper: #F7F1E6;      /* 和紙 바탕 */
+  --chalk: #FFFBF3;      /* surface — 표와 카드 바탕 */
+  --shade: #EFE6D4;      /* 종이 그늘 */
+  --line: #D9CDB1;       /* 구분선 */
+  --ink: #1B130A;        /* 먹 — 본문 */
+  --ink-soft: #6B5D47;   /* 보조 글자 */
+  --mustard: #B8893D;    /* 金 — 제목 밑줄·강조 띠 */
+  --mustard-wash: #F1E7CF; /* 金을 종이에 옅게 섞은 색 — 표 머리 */
+  --teal: #7FA25B;       /* 抹茶 — 장식 */
+  --teal-ink: #2B4C7E;   /* 藍 — 링크 글자 */
+  --brick-ink: #D9452B;  /* 朱 — 소제목 */
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic",
+    "Noto Sans JP", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+  padding: 0 18px 64px;
+  border-top: 8px solid var(--teal-ink);
+  overflow-wrap: anywhere;
+}
+/* 한국어만 낱말 단위로 줄을 바꾼다. 일본어에 걸면 문장 부호에서만 끊겨 줄이 들쭉날쭉해진다. */
+html:lang(ko) body { word-break: keep-all; }
+main { max-width: 760px; margin: 0 auto; padding-top: 28px; }
+h1 {
+  display: inline-block;
+  font-size: 1.6rem; line-height: 1.35; letter-spacing: -0.01em;
+  margin: 4px 0 18px; padding-bottom: 4px;
+  border-bottom: 3px solid var(--mustard);
+}
+h2 { font-size: 1.12rem; line-height: 1.5; margin: 44px 0 12px; }
+h2::before {
+  content: ""; display: inline-block;
+  width: 0.55em; height: 0.55em; margin-right: 0.5em;
+  border-radius: 50%;
+  background: var(--brick-ink);
+}
+h3 { font-size: 1rem; margin: 26px 0 8px; color: var(--brick-ink); }
+p { margin: 0 0 14px; }
+strong { font-weight: 700; }
+a { color: var(--teal-ink); text-decoration: underline; text-underline-offset: 3px; }
+ul, ol { margin: 0 0 16px; padding-left: 22px; }
+li { margin-bottom: 8px; }
+li > ul, li > ol { margin: 8px 0 0; }
+hr { border: none; border-top: 1px solid var(--line); margin: 32px 0; }
+code {
+  background: var(--shade); color: var(--brick-ink);
+  padding: 1px 6px; border-radius: 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+}
+.tw {
+  overflow-x: auto; margin: 0 0 22px;
+  border: 0.6px solid var(--line); border-radius: 16px;
+  background: var(--chalk); box-shadow: 0 1px 2px rgba(27, 19, 10, 0.06);
+  -webkit-overflow-scrolling: touch;
+}
+table { border-collapse: collapse; width: 100%; min-width: 460px; font-size: 0.9rem; }
+th, td {
+  padding: 9px 12px; text-align: left; vertical-align: top;
+  border-bottom: 1px solid var(--line); border-right: 1px solid var(--line);
+}
+th:last-child, td:last-child { border-right: none; }
+tbody tr:last-child td { border-bottom: none; }
+th { background: var(--mustard-wash); font-weight: 700; white-space: nowrap; }
+.meta { color: var(--ink-soft); font-size: 0.9rem; margin: 0 0 4px; }
+.langbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 30px; }
+.langbar a, .langbar span {
+  font-size: 0.85rem; line-height: 1.4; padding: 5px 12px;
+  border: 0.6px solid var(--line); border-radius: 8px;
+  background: var(--chalk); color: var(--ink); text-decoration: none;
+}
+.langbar .on { background: var(--teal-ink); color: #FFFBF3; border-color: var(--teal-ink); font-weight: 700; }
+.langbar .hop { margin-left: auto; border-style: dashed; }
+.langbar a:hover, .langbar a:focus { background: var(--shade); }
+.cards { list-style: none; padding: 0; margin: 8px 0 0; }
+.cards li { margin: 0 0 14px; }
+.cards a {
+  display: block; padding: 14px 18px;
+  border: 0.6px solid var(--line); border-radius: 16px;
+  background: var(--chalk); box-shadow: 0 1px 2px rgba(27, 19, 10, 0.06);
+  color: var(--ink); text-decoration: none;
+}
+.cards a:hover, .cards a:focus { background: var(--mustard-wash); }
+.cards .t { font-weight: 700; }
+.cards .d { color: var(--ink-soft); font-size: 0.85rem; }
+footer {
+  margin-top: 56px; padding-top: 18px; border-top: 2px dashed var(--line);
+  text-align: center; color: var(--ink-soft); font-size: 0.8rem; line-height: 2;
+}
+@media (max-width: 480px) {
+  body { font-size: 15px; padding: 0 14px 56px; }
+  h1 { font-size: 1.38rem; }
+  .langbar .hop { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+<main>
+<h1>間違い探し日和 &mdash; ポリシーのご案内</h1>
+<p class="meta">Spot It Biyori / 틀린그림찾기 비요리 &middot; com.hasegi.machigaibiyori &middot; Hasegi Inc.</p>
+<p>和風の間違い探しアプリ<strong>「間違い探し日和」</strong>のプライバシーポリシーと利用規約です。</p>
+<p lang="en">Privacy Policy and Terms of Service for the mobile app <strong>Spot It Biyori</strong>.</p>
+<p lang="ko">틀린 그림 찾기 앱 <strong>틀린그림찾기 비요리</strong>의 개인정보 처리방침과 이용약관입니다.</p>
+<h2>日本語</h2>
+<ul class="cards">
+  <li><a href="privacy/"><span class="t">プライバシーポリシー</span><br><span class="d">取り扱う情報・第三者提供・利用者の権利</span></a></li>
+  <li><a href="terms/"><span class="t">利用規約</span><br><span class="d">サービスの提供・広告・アプリ内商品と返金</span></a></li>
+</ul>
+<h2 lang="en">English</h2>
+<ul class="cards" lang="en">
+  <li><a href="privacy/en/"><span class="t">Privacy Policy</span><br><span class="d">What we handle, third parties, your rights</span></a></li>
+  <li><a href="terms/en/"><span class="t">Terms of Service</span><br><span class="d">Service, advertising, in-app products and refunds</span></a></li>
+</ul>
+<h2 lang="ko">한국어</h2>
+<ul class="cards" lang="ko">
+  <li><a href="privacy/ko/"><span class="t">개인정보 처리방침</span><br><span class="d">수집 항목 &middot; 제3자 제공 &middot; 이용자의 권리</span></a></li>
+  <li><a href="terms/ko/"><span class="t">이용약관</span><br><span class="d">서비스 제공 &middot; 광고 &middot; 인앱 상품과 환불</span></a></li>
+</ul>
+<hr>
+<p class="meta">お問い合わせ / Contact / 문의 &mdash; <a href="mailto:hasegi.cs@gmail.com">hasegi.cs@gmail.com</a></p>
+<footer>
+&copy; 2026 Hasegi Inc.<br>
+開発チーム &middot; お問い合わせ <a href="mailto:hasegi.cs@gmail.com">hasegi.cs@gmail.com</a>
+</footer>
+</main>
+</body>
+</html>
